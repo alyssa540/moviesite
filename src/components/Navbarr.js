@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactStars from 'react-stars';
 import AddMovie from './AddMovies';       
+import { Link } from 'react-router-dom';
 
 
 const Navbarr = ({setmovies,movies,settext,setrate}) => {
@@ -49,10 +50,10 @@ const Navbarr = ({setmovies,movies,settext,setrate}) => {
           /></div>
 
       <ul className="navbar-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#movies">Movies</a></li>
-        <li><a href="#favorites">Favorites</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#home"> <Link to='/'>Home</Link></a></li>
+        <li><a href="#movies"><Link to ='/'>Movies</Link></a></li>
+        <li><a href="#contact"><Link to = 'contact'>contact</Link></a></li>
+        <li><a href="#about"> <Link to ='about'>About</Link></a></li>
       </ul>
        <AddMovie movies={movies} setmovies={setmovies}/>
     </nav>

@@ -4,6 +4,10 @@ import './App.css';
 import { useState } from 'react';
 import MovieList from './components/MovieList';
 import Navbarr from './components/Navbarr';
+import About from './components/About';
+import Contact from './components/Contact';
+import Trailor from './components/Trailor';
+import { Route, Routes } from 'react-router-dom';
 
 function App() {
   const [movies, setmovies] = useState([
@@ -91,9 +95,17 @@ function App() {
   return (
     <div className="App">
       <Navbarr movies={movies} setmovies={setmovies} settext={settext} setrate={setrate}/>
-      <MovieList movies={movies } text={text} rate={rate}  />
+     
+      <Routes>
+        <Route path="/" element={  <MovieList movies={movies } text={text} rate={rate}  /> } />
+        <Route path="/about" element={ <About/> } />
+        <Route path="/contact" element={ <Contact/> } />
+        <Route path="/trailor/:name" element={ <Trailor movies={movies}/> } />
+
+      </Routes>
       
      </div>
+
 
   )};
   
